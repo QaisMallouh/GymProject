@@ -30,7 +30,7 @@ $_SESSION['Role'] = $user['Role'];
 if($_SESSION['User_id'] == $user['User_id'] && $_SESSION['Role'] == $user['Role']){
 
 
-header("Location: Home.php");
+header("Location: index.php");
 exit;
 }
 

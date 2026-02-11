@@ -4,7 +4,7 @@ require "Config.php";
 if ($_SERVER['REQUEST_METHOD'] == "POST") {
 
 $email = "";
-$card  = ""; // اسم input في الفورم
+$card  = "";
 $plan  = "";
 $date = date("Y-m-d H:i:s");
 if(isset($_POST["email"]))
@@ -19,7 +19,7 @@ if(isset($_POST["plan"]))
 
 
 
-    // 1️⃣ جلب user_id حسب email
+   
   
     $result_user = $conn->query("SELECT User_id FROM users WHERE Email = '$email'");
 
@@ -27,20 +27,19 @@ if(isset($_POST["plan"]))
         $user = $result_user->fetch_assoc();
         $user_id = $user['User_id'];
 
-        // 2️⃣ التحقق من أن الكارد يخص هذا المستخدم
-       
+          
         $result_card = $conn->query("SELECT Cards_id FROM cards WHERE Cards_id = '$card' AND User_id = '$user_id'");
 
         if ($result_card->num_rows > 0) {
             $card_data = $result_card->fetch_assoc();
             $card_id = $card_data['Cards_id'];
 
-            // 3️⃣ إدخال الدفع في جدول payments
+   
             
             if ($conn->query("INSERT INTO payments (User_id, Card_id, Plans_id,Pay_Date) 
                 VALUES ('$user_id', '$card_id', '$plan','$date')") === TRUE) {
                     
-                header("Location: Home.php");
+                header("Location: index.php");
                 exit;
             } else {
                 echo "Error: " . $conn->error;

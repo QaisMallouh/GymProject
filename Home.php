@@ -201,7 +201,6 @@ Whether you’re a beginner taking your first step into fitness or an athlete ai
         <?php foreach ($plans as $plan): ?>
 
             <?php
-                // اختيار الخلفية + الصورة حسب اسم الخطة
                 $background = "";
                 $icon = "";
                 $titleColor = "";

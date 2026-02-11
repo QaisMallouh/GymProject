@@ -6,20 +6,19 @@ if(!isset($_SESSION['User_id'])){
     header("Location: login.php");
     exit();
 }
-// جلب بيانات المستخدم من الجلسة
+
 $user=$_SESSION['User_id'];
 $fullname = $_SESSION['fullname'];
-$email    = $_SESSION['email'];
-$phone    = $_SESSION['phone'];
-$PlanQuery = $conn->query("SELECT Plans_id FROM payments WHERE User_id = '$user'");
+$email= $_SESSION['email'];
+$phone= $_SESSION['phone'];
+$PlanQuery= $conn->query("SELECT Plans_id FROM payments WHERE User_id = '$user'");
 if ($PlanQuery && $PlanQuery->num_rows > 0) {
     $PlanRow = $PlanQuery->fetch_assoc();
     $Plan = $PlanRow['Plans_id'];
 } else {
-    $Plan = null;  // أو 0
+    $Plan = null; 
 }
 
-//$_SESSION['plan_id'];
 $dateQuery = $conn->query("SELECT Pay_Date FROM payments WHERE User_id = '$user'");
 
 if ($dateQuery && $dateQuery->num_rows > 0) {
@@ -33,12 +32,12 @@ if ($dateQuery && $dateQuery->num_rows > 0) {
 $loggedIn = isset($_SESSION['User_id']);
 $role = "";
 if(isset($_SESSION['Role'])){
-    $role = $_SESSION['Role']; // "admin" أو "user"
+    $role = $_SESSION['Role']; 
 }
 
-$joinLink = "login.php"; // افتراضي: لو مش مسجل
+$joinLink = "login.php"; 
 if ($loggedIn) {
-    $joinLink = "pay.php"; // لو مسجل دخول
+    $joinLink = "pay.php";
 }
 
 
@@ -76,8 +75,7 @@ if ($loggedIn) {
     top: 10%;
 }
 
-/* على الموبايل... يكون تحت القوائم */
-@media (max-width: 991px) { /* نفس حجم Bootstrap collapse */
+@media (max-width: 991px) { 
     #logout {
         position: static ;
         margin-top: 20px;
@@ -98,7 +96,7 @@ if ($loggedIn) {
     </button>
     <div class="collapse navbar-collapse" id="navbarNavAltMarkup" >
       <div class="navbar-nav"  style="gap: 20px;" >
-          <a href="Home.php">Home</a>
+          <a href="index.php">Home</a>
        
         <a href="pay.php">Payment</a>
         <?php
